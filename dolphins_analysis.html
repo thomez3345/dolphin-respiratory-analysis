@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Report: Dolphin Respiratory Analysis</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e67e22;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #334155;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 20px;
+        }
+
+        .report-label {
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--secondary);
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin: 10px 0;
+        }
+
+        .date {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        /* Interactive Accordion */
+        .accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .item:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            background: var(--card-bg);
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 1.1rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .number {
+            background: var(--secondary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .icon {
+            transition: transform 0.3s ease;
+            color: #94a3b8;
+        }
+
+        .body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #fdfdfd;
+        }
+
+        .content {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 1.05rem;
+            color: #475569;
+        }
+
+        /* Active State */
+        .item.active {
+            border-color: var(--secondary);
+        }
+
+        .item.active .icon {
+            transform: rotate(180deg);
+        }
+
+        .item.active .body {
+            max-height: 200px;
+        }
+
+        .highlight {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .impact-marker {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-left: 10px;
+        }
+
+        .high { background: #fee2e2; color: #ef4444; }
+        .mod { background: #fef3c7; color: #d97706; }
+        .sol { background: #dcfce7; color: #16a34a; }
+
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span class="report-label">Ecological Impact Assessment</span>
+        <h1>Respiratory Damage in Dolphins</h1>
+        <span class="date">Reference ID: BIO-D-2026</span>
+    </header>
+
+    <div class="accordion">
+        <!-- 1. Altered Variable -->
+        <div class="item" onclick="toggleItem(this)">
+            <div class="header">
+                <h2><span class="number">1</span> Altered Variable <span class="impact-marker mod">Physiological</span></h2>
+                <span class="icon">▼</span>
+            </div>
+            <div class="body">
+                <div class="content">
+                    Disruption of <span class="highlight">Internal Homeostasis</span>. The primary alteration is the dolphin's inability to maintain efficient gas exchange (O2/CO2) and manage oxidative stress during repetitive diving cycles.
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Affected System -->
+        <div class="item" onclick="toggleItem(this)">
+            <div class="header">
+                <h2><span class="number">2</span> Affected System <span class="impact-marker high">Biological</span></h2>
+                <span class="icon">▼</span>
+            </div>
+            <div class="body">
+                <div class="content">
+                    The <span class="highlight">Respiratory and Immune systems</span>. Damage is localized in lung parenchyma (lung tissue) and the adrenal cortex, severely compromising the organism's defense mechanisms and stress response.
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Mechanism Failure -->
+        <div class="item" onclick="toggleItem(this)">
+            <div class="header">
+                <h2><span class="number">3</span> Mechanism Failure <span class="impact-marker high">Critical</span></h2>
+                <span class="icon">▼</span>
+            </div>
+            <div class="body">
+                <div class="content">
+                    Inhalation of Volatile Organic Compounds (VOCs) triggers <span class="highlight">Chemical Pneumonitis</span>. This causes alveolar inflammation and collapse, preventing proper lung expansion and providing a gateway for secondary bacterial infections.
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Consequence -->
+        <div class="item" onclick="toggleItem(this)">
+            <div class="header">
+                <h2><span class="number">4</span> Consequence <span class="impact-marker high">Ecological</span></h2>
+                <span class="icon">▼</span>
+            </div>
+            <div class="body">
+                <div class="content">
+                    Development of <span class="highlight">Chronic Bacterial Pneumonia</span> and reproductive failure. This results in high mortality rates among calves and a long-term decline in the fitness and size of local dolphin populations.
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Possible Solution -->
+        <div class="item" onclick="toggleItem(this)">
+            <div class="header">
+                <h2><span class="number">5</span> Possible Solution <span class="impact-marker sol">Recovery</span></h2>
+                <span class="icon">▼</span>
+            </div>
+            <div class="body">
+                <div class="content">
+                    Implementation of <span class="highlight">Habitat Remediation</span> protocols and strict oil spill prevention. Secondary solutions include establishing marine protected areas with minimal anthropogenic noise and chemical interference.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Scientific Analysis Division | Marine Ecosystem Research | © 2026
+    </footer>
+</div>
+
+<script>
+    function toggleItem(element) {
+        // Close other items
+        const items = document.querySelectorAll('.item');
+        items.forEach(item => {
+            if (item !== element) {
+                item.classList.remove('active');
+            }
+        });
+        
+        // Toggle current item
+        element.classList.toggle('active');
+    }
+</script>
+
+</body>
+</html>
